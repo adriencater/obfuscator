@@ -1,0 +1,136 @@
+<html>
+<head>
+<title>Jottings.com - Anti-spam Email Link Obfuscator - Mailto: encryption</title>
+
+<script type="text/javascript" language="JavaScript">
+<!--
+
+rnd.today=new Date()
+rnd.seed=rnd.today.getTime()
+
+function rnd() {
+	rnd.seed = (rnd.seed*9301+49297) % 233280
+	return rnd.seed/(233280.0);
+};
+
+function rand(number) {
+	return Math.ceil(rnd()*number);
+};
+
+function munge() {
+	address = document.mungeForm.emailInput.value
+	address = address.toLowerCase()
+	coded = ""
+
+	linktext = (document.mungeForm.linkInput.value.length==0 ? linktext="\"+link+\"" : linktext=document.mungeForm.linkInput.value)
+
+	unmixedkey = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+	inprogresskey = unmixedkey
+	mixedkey=""
+	unshuffled = 62
+	for (i = 0; i <= 62; i++) {
+		ranpos = rand(unshuffled) - 1
+		nextchar = inprogresskey.charAt(ranpos)
+		mixedkey += nextchar
+		before = inprogresskey.substring(0,ranpos)
+		after = inprogresskey.substring(ranpos+1,unshuffled)
+		inprogresskey = before+after
+		unshuffled -= 1
+	}
+	cipher = mixedkey
+
+	shift = address.length
+
+    txt =	'<script type=\"text/javascript\" language=\"javascript\">\n' +
+        	'<!-'+'-\n' +
+            '// Email obfuscator script 2.1 by Tim Williams, University of Arizona\n' +
+            '// Random encryption key feature by Andrew Moulden, Site Engineering Ltd\n' +
+            '// This code is freeware provided these four comment lines remain intact\n' +
+            '// A wizard to generate this code is at http://www.jottings.com/obfuscator/\n'
+
+    for (j=0; j<address.length; j++) {
+			if (cipher.indexOf(address.charAt(j)) == -1 ) {
+				chr = address.charAt(j)
+				coded += address.charAt(j)
+			}
+			else {
+				chr = (cipher.indexOf(address.charAt(j)) + shift) % cipher.length
+				coded += cipher.charAt(chr)
+			}
+    }
+
+	txt +=	'{ coded = \"' + coded + '\"\n' +
+		'  key = "'+cipher+'"\n'+
+		'  shift=coded.length\n'+
+		'  link=""\n'+
+		'  for (i=0; i<coded.length; i++) {\n' +
+		'    if (key.indexOf(coded.charAt(i))==-1) {\n' +
+		'      ltr = coded.charAt(i)\n' +
+		'      link += (ltr)\n' +
+		'    }\n' +
+		'    else {     \n'+
+		'      ltr = (key.indexOf(coded.charAt(i))-shift+key.length) % key.length\n'+
+		'      link += (key.charAt(ltr))\n'+
+		'    }\n'+
+		'  }\n'+
+		'document.write("<a href=\'mailto:"+link+"\'>'+linktext+'</a>")\n' +
+		'}\n'+
+       	'//-'+'->\n' +
+       	'<' + '/script><noscript>Sorry, you need Javascript on to email me.' +
+		'<'+'/noscript>\n'
+    document.output.source.value=txt
+    }
+// -->
+</script>
+<script language="JavaScript">
+function source()
+<!--
+{
+location="view-source:" + window.location.href
+}
+// -->
+</script>
+</head>
+
+<body>
+<font face="verdana,tahoma,arial,sans-serif" size="2">
+<center>
+<!-- Domain no longer active
+ <a href="http://www.jottings.com" title="Jottings.com">Source from Jottings.com</a><br><br>
+-->
+<font size="3"><b>ANTI-SPAM EMAIL LINK OBFUSCATOR</b></font><br><br>
+
+The following comment is from the original source code. It's very likely that there<br>
+are spam bots that can read the generated output. It's also likely that the vast<br>
+majority can't.<br>
+<blockquote><i>
+Spam bots are getting a lot smarter at harvesting email addresses from web pages<br>
+but I don't think they'll find a way around this Javascript encoder any time soon!<br><br>
+</i></blockquote>
+
+
+<form name="mungeForm" action="">
+<b>Email address: </b><input type="text" name="emailInput" value="" / size="35">&nbsp;&nbsp;<b>Link text: </b> <input type="text" name="linkInput" value="">&nbsp;&nbsp;<input type="button" onclick="munge()" value="Generate Javascript" /><br>
+<br>
+<font size="1">Just leave the 'Link text' field blank if you want your email address be the link text (also encrypted).</font><br>
+</form>
+<br><br>
+
+<form name="output" action="">
+<textarea name="source" rows="20" cols="80">
+</textarea>
+</form>
+
+<font size="1">This tool was originally conceived and written by Tim Williams of <a href="https://arizona.edu" target="_blank">The University of Arizona</a>.
+ The code to randomly <br>generate a different encryption key each time the tool is used was written by Andrew Moulden
+ of
+<!-- Domain no longer active: http://www.siteengineering.com/ -->
+ Site Engineering Ltd.<br>
+Ross Killen of <a href="http://www.celticproductions.net/articles/10/email/php+email+obfuscator.html" target="_blank">Celtic
+Productions Ltd</a> has also created a <a href="obfuscator.txt">PHP version</a> to enable use of this technique in web applications.<br><br>
+<b>This code is distributed as freeware, provided the authors' credits etc remain exactly as shown.</b></font><br><br>
+
+</center>
+
+</body>
+</html>
