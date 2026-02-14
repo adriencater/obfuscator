@@ -1,6 +1,6 @@
-# obfuscator
+# Obfuscator
 
-### classic email obfuscator sript mirror
+### classic email obfuscator script mirror
 
 This tool was originally conceived and written by Tim Williams of [The University of Arizona](https://arizona.edu). The code to randomly generate a different encryption key each time the tool is used was written by Andrew Moulden of [Site Engineering Ltd.](http://www.siteengineering.com/) 
 
